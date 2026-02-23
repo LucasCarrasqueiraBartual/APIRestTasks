@@ -41,6 +41,26 @@ router.get("/:id", taskController.getTaskById);
  *     tags: [Tasks]
  *     security:
  *       - bearerAuth: []
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required:
+ *               - titulo
+ *               - descripcion
+ *               - fechaLimite
+ *             properties:
+ *               titulo:
+ *                 type: string
+ *               descripcion:
+ *                 type: string
+ *               fechaLimite:
+ *                 type: string
+ *                 format: date-time
+ *               completada:
+ *                 type: boolean
  *     responses:
  *       201:
  *         description: Tarea creada
@@ -55,6 +75,28 @@ router.post("/", authMiddleware, taskController.createTask);
  *     tags: [Tasks]
  *     security:
  *       - bearerAuth: []
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: integer
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             properties:
+ *               titulo:
+ *                 type: string
+ *               descripcion:
+ *                 type: string
+ *               fechaLimite:
+ *                 type: string
+ *                 format: date-time
+ *               completada:
+ *                 type: boolean
  *     responses:
  *       200:
  *         description: Tarea actualizada
@@ -69,6 +111,12 @@ router.put("/:id", authMiddleware, taskController.updateTask);
  *     tags: [Tasks]
  *     security:
  *       - bearerAuth: []
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: integer
  *     responses:
  *       200:
  *         description: Tarea eliminada
